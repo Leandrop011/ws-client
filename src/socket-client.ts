@@ -2,21 +2,39 @@
 import {Manager, Socket} from 'socket.io-client'
 import type { Message } from './interfaces/message.interface';
 
+// * socket
+let socket: Socket;
+
 // ! FUNCION QUE SE EJECUTAR AL INICIAR LA APLICACION
-export const connectToServer = () => {
+export const connectToServer = (token: string) => {
     // * MANAGER QUE TIENE NUESTRA CONEXION AL SERVIDOR DE WEBSOCKETS
     // * (AUN NO CONECTADO A NINGUN CANAL)
-    const manager = new Manager('localhost:3000/socket.io/socket.io.js');
+    const manager = new Manager('localhost:3000/socket.io/socket.io.js', {
+        extraHeaders: { // ? mandarle el jwtoken al servidor para su validacion
+            authentication: token
+        }
+    });
+
+    // * REALIZAMOS LA ALEIMINACION DE LOS ANTIGUOS LISTNNERS 
+    // * ANTES DE CREAR UN NUEVO SOCKET(PQ PUEDE CONSERVAR 
+    // * ALGUNAS PROPIEDADES ANITGUAS NO DESEADAS)
+    // * (EL SOCKET YA LO ELIMINA EL SERVIDOR)
+    socket?.removeAllListeners();
 
     // * CONEXION AL NAMESPACE O CANAL ROOT Y GENERACION DEL SOCKET
     // * Socket -> telefono de nuestra conexion
-    const socket = manager.socket('/');
+    socket = manager.socket('/');
 
     // * metodo que segun un socket ejecutara logica
-    addListeners(socket);
+    addListeners();
 }
 
-const addListeners = (socket: Socket) => {
+// ! YA NO SE MANDA COMO ARGUMENTO AL SOCKET PQ SI SE LO HACE, PUEDE
+// ! QUE EL SCOPE CONSERVE ESE ANTIGUO SOCKET DESABILITADO Y LA APP NO FUNCIONES
+// ! ENTONCES USAMOS EL SOCKET QUE ESTA DEFINIDO POR FUERA Y SE LO ASIGNA UNO NUEVO
+// ! CADA QUE EXISTE UNA NUEVA CONEXION ENTONCES DESPUES DE LA ASIGNACIOPN VIENE ESTE METODO
+// ! Y AHI SI TIENE EL NUEVO SOCKET VALIDO(NUEVO SOCKET EN EL SCOPE)
+const addListeners = () => {
 
     // * obtener el label con ese id( estado del servidor )
     const serverStatusLabel = document.querySelector('#server-status')!;

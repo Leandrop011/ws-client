@@ -17,9 +17,10 @@ h1{
 #server-status{
     font-family: 'Courier New', Courier, monospace;
     font-weight: bold;
+    margin-top: 20px;
     font-style: oblique;
     color: blue;
-    font-size: 25px;
+    font-size: 30px;
 }
 
 #clients-ul{
@@ -28,7 +29,7 @@ h1{
     font-size: larger;
 }
 
-#message-input{
+#message-input, #jwt-token {
     width: 100%;
     max-width: 300px;
     padding: 10px 14px;
@@ -39,7 +40,23 @@ h1{
     transition: border-color 0.2s box-shadow 0.2s;
 }
 
-#message-input:hover{
+#message-input:hover, #jwt-token:hover {
     border-color: #373392;
     box-shadow: 0 0 0 3px rgba(4, 4, 194, 0.25);
+}
+
+#btn-connect {
+    margin-top: 10px;
+    margin-bottom: 10px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    background: #2563eb;
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+#btn-connect:hover {
+    background: #1d4ed8;
 }
